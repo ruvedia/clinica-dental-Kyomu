@@ -613,10 +613,14 @@ nav {
     }
     
     .hero-image-wrapper, .philosophy-image-wrapper {
-        order: -1;
         margin: 0 auto;
         width: 100%;
         max-width: 500px;
+        order: 2; /* Ensures image stays below content if not already by DOM order */
+    }
+
+    .hero-content, .philosophy-content {
+        order: 1;
     }
 
     .image-frame, .image-frame-v2 {
