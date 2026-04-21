@@ -605,54 +605,6 @@ nav {
     transition: var(--transition);
 }
 
-@media (max-width: 992px) {
-    .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 20px; /* Reduced from 40px */
-    }
-
-    .philosophy-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 40px;
-    }
-    
-    .hero-image-wrapper, .philosophy-image-wrapper {
-        margin: 0 auto;
-        width: 100%;
-        max-width: 500px;
-        order: 2; /* Ensures image stays below content if not already by DOM order */
-    }
-
-    .hero-content, .philosophy-content {
-        order: 1;
-    }
-
-    .image-frame, .image-frame-v2 {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 4/5;
-    }
-
-    .hero-content p {
-        margin: 0 auto 20px; /* Reduced from 30px */
-    }
-
-    .hero-btns {
-        justify-content: center;
-        margin-bottom: 10px; /* Adjusting spacing before image */
-    }
-
-    .contact-compact-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-    
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-}
 
 /* --- WhatsApp --- */
 .floating-whatsapp {
@@ -679,13 +631,70 @@ nav {
     background-color: #1EB954;
 }
 
-/* --- Responsive --- */
+/* --- Responsive & Media Queries --- */
 @media (max-width: 1200px) {
     .container { padding: 0 32px; }
     .hero-grid, .philosophy-grid, .contact-layout { gap: 60px; }
 }
 
 @media (max-width: 992px) {
+    /* Layout Foundations */
+    .hero {
+        padding: 60px 0 40px !important; /* Force reduction */
+        min-height: auto !important;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 10px !important; /* Force tight gap */
+    }
+
+    .philosophy-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 40px;
+    }
+    
+    .hero-image-wrapper, .philosophy-image-wrapper {
+        margin: 0 auto;
+        width: 100%;
+        max-width: 500px;
+        order: 2;
+    }
+
+    .hero-content, .philosophy-content {
+        order: 1;
+    }
+
+    .image-frame, .image-frame-v2 {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4/5;
+    }
+
+    /* Content Tweak */
+    .hero-content p {
+        margin: 0 auto 15px !important;
+        font-size: 15px;
+    }
+
+    /* GSAP Visibility Overrides for Mobile */
+    .hero-btns {
+        opacity: 1 !important;
+        visibility: visible !important;
+        display: flex !important;
+        justify-content: center;
+        margin-bottom: 0 !important;
+        gap: 10px;
+    }
+
+    .hero-btns > * {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+
+    /* Navigation Overlay */
     .nav-links { 
         position: fixed;
         top: 0;
@@ -721,10 +730,20 @@ nav {
         max-width: 280px;
         justify-content: center;
     }
+
+    .contact-compact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 @media (max-width: 768px) {
-    .testimonials { padding: 60px 20px; }
+    .hero h1 { font-size: 32px !important; }
+    .testimonials { padding: 40px 20px; }
     .floating-whatsapp span { display: none; }
     .floating-whatsapp { padding: 16px; border-radius: 50%; }
 }
